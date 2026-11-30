@@ -12,6 +12,37 @@ A single-file, browser-based tool for reading, aligning and practising with seve
 
 ---
 
+## ✅ What you need
+
+**To read and align subtitles (always):**
+* this tool's folder, or just `index.html`;
+* a recent desktop browser: **Chrome, Edge or Firefox**. Nothing to install, no internet needed;
+* one or more **`.srt` subtitle files** for the same episode, named `<name>.<lang>.srt` (`Show.E01.es.srt`, `Show.E01.en.srt`…). The part before `.srt` becomes the column title.
+
+**To hear phrases (optional):**
+* an **audio file with exactly the same name** as its subtitle file, ending in `.ogg` instead of `.srt` (`Show.E01.es.ogg`), in the **same folder**;
+* best format: **Ogg Opus**. Other formats (`.m4a`, `.flac`, `.wav`) also play, but less precisely. Avoid `.mp3`;
+* headphones or speakers, and a mouse (▶ appears when you hover a phrase).
+
+**To make that audio file from a video (only if you don't have one):**
+* the episode's video file (`.mkv`, `.mp4`…) with the soundtrack in the right language;
+* **ffmpeg** and **jq** installed (one command, see [step 0](#step-0-install-the-helper-programs-once));
+* a terminal: Linux and macOS have one built in, Windows needs **WSL** (Ubuntu). macOS also needs a newer `bash` from Homebrew;
+* then run `extract-audio.sh`. See [Getting the audio out of a video](#-getting-the-audio-out-of-a-video-step-by-step).
+
+**Not needed:** an account, a server, internet, or installing the tool itself. Your files stay on your computer.
+
+**Quick check before you start:**
+```
+my-episode/
+├── Show.E01.en.srt
+├── Show.E01.es.srt
+└── Show.E01.es.ogg   ← same name as Show.E01.es.srt → the es column gets ▶
+```
+Open `index.html` → **Open folder** → pick `my-episode/`.
+
+---
+
 ## 🚀 Features
 * **As many columns as you have subtitles:** Open a folder and you get one column per `.srt` file next to a **Timecodes** column. Column titles come from the language suffix (`Show.E01.es.srt` → `es`).
 * **Align by time:** All columns are lined up on one timeline: the column with audio clips, else the one with an audio file, else the one with the most lines. Each phrase from another language goes into the row it overlaps most in time. If two phrases land in the same row they are joined, and no text is lost.
